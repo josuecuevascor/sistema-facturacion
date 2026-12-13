@@ -54,12 +54,15 @@ namespace sistemafac
         public string NombreImpuesto { get { return impuesto.Nombre; } }
 
         public ResultadoFactura Calcular(decimal totalBruto)
-        {
-            ResultadoFactura resultado = new ResultadoFactura();
-            resultado.TotalBruto = totalBruto;
-            resultado.Impuestos  = impuesto.Calcular(totalBruto);
-            resultado.TotalNeto  = totalBruto + resultado.Impuestos;
-            return resultado;
-        }
+{
+    if (totalBruto < 0)
+        throw new ArgumentOutOfRangeException("totalBruto", "El total bruto no puede ser negativo.");
+
+    ResultadoFactura resultado = new ResultadoFactura();
+    resultado.TotalBruto = totalBruto;
+    resultado.Impuestos  = impuesto.Calcular(totalBruto);
+    resultado.TotalNeto  = totalBruto + resultado.Impuestos;
+    return resultado;
+}
     }
 }
