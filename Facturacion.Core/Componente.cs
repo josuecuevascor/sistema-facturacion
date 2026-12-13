@@ -20,7 +20,7 @@ namespace sistemafac
 
         public decimal Calcular(decimal totalBruto)
         {
-            return Math.Round(totalBruto * tasa, 2);
+            return Math.Round(totalBruto * tasa, 2, MidpointRounding.AwayFromZero);
         }
     }
 
