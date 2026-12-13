@@ -1,0 +1,41 @@
+name: CI - Validación del componente de facturación
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restaurar dependencias
+        run: dotnet restore PruebasFacturacion/PruebasFacturacion.csproj
+
+      - name: Compilar
+        run: >
+          dotnet build PruebasFacturacion/PruebasFacturacion.csproj
+          --no-restore --configuration Release
+
+      - name: Ejecutar pruebas unitarias
+        run: >
+          dotnet test PruebasFacturacion/PruebasFacturacion.csproj
+          --no-build --configuration Release
+          --logger "trx;LogFileName=resultados.trx"
+          --results-directory ./resultados
+
+      - name: Publicar resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-pruebas
+          path: resultados/
