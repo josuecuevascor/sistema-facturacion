@@ -53,5 +53,10 @@ namespace PruebasFacturacion
             Assert.AreEqual(0m, r.Impuestos);
             Assert.AreEqual(1000m, r.TotalNeto);
         }
+                [TestMethod]
+        public void COB01_ImpuestoITBIS_Nombre_MuestraLaTasa()
+        {
+            Assert.AreEqual("ITBIS (18%)", new ImpuestoITBIS().Nombre);
+        }
     }
 }
